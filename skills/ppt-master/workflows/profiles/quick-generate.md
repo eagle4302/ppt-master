@@ -213,6 +213,8 @@ python3 ${SKILL_DIR}/scripts/svg_quality_checker.py <project_path> \
 
 **Mandatory — final carrier-receipt review**: run the review in [`executor-base.md`](../../references/executor-base.md) §3 Checkpoints against the retained page jobs, deck shape language, motif, resource roles, and geometry signatures; a repair reruns this checker once.
 
+**Annotated screenshots**: when slides place native callouts or highlight boxes over raster screenshots, complete the overlay alignment check in [`executor-image.md`](../../references/executor-image.md) §2 before export and rerun the final check if any SVG changes.
+
 **Notes** (when enabled): load [`executor-notes.md`](../../references/executor-notes.md) after the passing check, validate a frozen script or pre-SVG narration without regenerating it or otherwise generate `notes/total.md` from the final roster, then split:
 
 ```bash

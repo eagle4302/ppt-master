@@ -45,3 +45,11 @@ Conditional Executor authority for image status handling, placement, crop behavi
 | `none/grid` | Calm plain placement or a regular grid |
 
 **Reference — motion-ready layering**: when custom motion is active ([`executor-base.md`](./executor-base.md) §1), each independently revealed or continuing image unit is its own descriptive direct-root `<g id>` authored now; stable framing stays static, structured atoms and slots keep their boundaries, and existing units or a page transition may suffice. The motion stage owns effects, pairing, order, and timing.
+
+---
+
+## 2. Annotated Screenshots and Callout Overlays
+
+**Mandatory — exact target coordinates before visual estimation**: when capturing live UI screenshots for annotated slides, record each target control's native bounding box relative to the window or viewport origin (e.g., `agent-desktop` UIA `BoundingRectangle` minus window origin, or DOM `getBoundingClientRect()`). Convert those source pixel boxes algebraically through [`image-layout-spec.md`](./image-layout-spec.md) §2 into SVG callout frames; never rely solely on eyeballing a coarse pixel grid.
+
+**Mandatory — visual overlay alignment check before export**: `svg_quality_checker.py` validates SVG syntax and bounds but cannot inspect bitmap pixels inside an `<image>`. Before exporting slides that overlay native highlight boxes, callouts, or badges onto screenshot regions, render full-slide PNGs (`visual_review.py <project_path>`) or composite overlay PNGs, visually inspect every box against its target pixels, fix offsets in `svg_output/`, and rerun the final checker.
